@@ -1,0 +1,26 @@
+{
+  "name": "agent-workflow-lab",
+  "version": "0.1.0",
+  "description": "Local multi-agent workflow for requirement planning, source generation and browser acceptance testing",
+  "private": true,
+  "license": "UNLICENSED",
+  "keywords": ["multi-agent", "workflow", "code-generation", "browser-testing"],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:demo": "node scripts/start-demo.js",
+    "smoke:demo": "node scripts/smoke-demo.js",
+    "check": "node scripts/check.js",
+    "test": "node --test",
+    "fixtures": "node scripts/fixtures.js"
+  },
+  "dependencies": {
+    "playwright-core": "1.62.1",
+    "saxes": "6.0.0",
+    "word-extractor": "1.0.4",
+    "yauzl": "3.4.0"
+  }
+}
