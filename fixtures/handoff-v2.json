@@ -1,0 +1,119 @@
+{
+  "plan": {
+    "schemaVersion": 2,
+    "planVersion": "plan-1",
+    "documentId": "doc-bookmarks-1",
+    "requirementRevision": 1,
+    "questions": [],
+    "design": "使用静态 HTML、CSS 和 JavaScript 实现单页书签应用，数据保存到浏览器本地存储。",
+    "requirements": [
+      { "id": "R-1", "statement": "用户可以新增带标题和标签的书签。", "sourceRef": "需求第1段" },
+      { "id": "R-2", "statement": "选择多个标签时只显示包含全部所选标签的书签。", "sourceRef": "澄清答复1" },
+      { "id": "R-3", "statement": "刷新页面后书签和标签仍然存在。", "sourceRef": "需求第3段" }
+    ],
+    "criteria": [
+      {
+        "id": "AC-1",
+        "requirementIds": ["R-1"],
+        "priority": "must",
+        "preconditions": [],
+        "steps": ["输入标题甲和标签A、B", "点击新增"],
+        "expected": "列表显示标题甲及标签A、B"
+      },
+      {
+        "id": "AC-2",
+        "requirementIds": ["R-2"],
+        "priority": "must",
+        "preconditions": ["甲包含A、B", "乙只包含A"],
+        "steps": ["同时选择标签A和B"],
+        "expected": "列表只显示甲"
+      },
+      {
+        "id": "AC-3",
+        "requirementIds": ["R-3"],
+        "priority": "must",
+        "preconditions": ["列表中已有甲"],
+        "steps": ["刷新页面"],
+        "expected": "列表仍显示甲及其标签"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "T-1",
+        "title": "书签新增与展示",
+        "goal": "建立页面结构并支持新增书签。",
+        "dependsOn": [],
+        "requirementIds": ["R-1"],
+        "criteria": ["AC-1"],
+        "relatedFiles": ["index.html", "app.js"],
+        "doneDefinition": "用户提交有效标题和标签后，书签立即出现在列表中。"
+      },
+      {
+        "id": "T-2",
+        "title": "标签筛选与持久化",
+        "goal": "实现全部标签匹配并在刷新后恢复数据。",
+        "dependsOn": ["T-1"],
+        "requirementIds": ["R-2", "R-3"],
+        "criteria": ["AC-2", "AC-3"],
+        "relatedFiles": ["app.js"],
+        "doneDefinition": "筛选采用全部标签匹配，刷新页面后数据与筛选能力仍可用。"
+      }
+    ]
+  },
+  "artifact": {
+    "schemaVersion": 2,
+    "version": 2,
+    "parentVersion": 1,
+    "taskId": "T-2",
+    "entryFile": "index.html",
+    "changedFiles": ["app.js"],
+    "files": [
+      {
+        "path": "index.html",
+        "mediaType": "text/html",
+        "content": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>书签</title><body><main id=\"app\"></main><script src=\"app.js\"></script></body></html>"
+      },
+      {
+        "path": "app.js",
+        "mediaType": "text/javascript",
+        "content": "const bookmarks = JSON.parse(localStorage.getItem('bookmarks') || '[]');\nconst matchesAll = (item, selected) => selected.every(tag => item.tags.includes(tag));\nwindow.bookmarkApp = { bookmarks, matchesAll };"
+      }
+    ]
+  },
+  "report": {
+    "schemaVersion": 2,
+    "suiteVersion": "bookmarks-1",
+    "artifactVersion": 2,
+    "status": "passed",
+    "environment": { "runner": "browser-automation", "browser": "chromium" },
+    "checks": [
+      {
+        "id": "AC-1",
+        "status": "passed",
+        "steps": ["输入标题甲和标签A、B", "点击新增"],
+        "expected": "列表显示标题甲及标签A、B",
+        "actual": "列表显示甲及标签A、B",
+        "evidence": ["evidence/ac-1.json"],
+        "failureType": null
+      },
+      {
+        "id": "AC-2",
+        "status": "passed",
+        "steps": ["同时选择标签A和B"],
+        "expected": "列表只显示甲",
+        "actual": "列表只显示甲",
+        "evidence": ["evidence/ac-2.json"],
+        "failureType": null
+      },
+      {
+        "id": "AC-3",
+        "status": "passed",
+        "steps": ["刷新页面"],
+        "expected": "列表仍显示甲及其标签",
+        "actual": "列表仍显示甲及标签A、B",
+        "evidence": ["evidence/ac-3.json"],
+        "failureType": null
+      }
+    ]
+  }
+}

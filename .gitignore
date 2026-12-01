@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache-local/
+.env
+.env.*
+!.env.example
+.runtime/
+~$*.docx
+/projects/
+.smoke-demo-*/
